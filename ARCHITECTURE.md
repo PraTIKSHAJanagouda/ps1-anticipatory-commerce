@@ -42,3 +42,17 @@ Evaluated on `dev.jsonl` (300 requests) and verified with a 150/150 held-out spl
 | **SCORE** | **20.0** | **44.4** | **44.7** (baseline 20.9) |
 
 By tag on `dev.jsonl`: `plain` **45.1** (acc 1.000, earliness 9.2%), `code_mixed` **45.1** (acc 1.000, earliness 9.4%), `correction` **43.5** (acc 1.000, earliness 6.5%), `late_constraint` **42.3** (acc 1.000, earliness 5.8%). Filter accuracy at last word: `category 1.00`, `colour 1.00`, `size 1.00`, `brand 1.00`, `max_price 1.00`.
+
+
+
+## 7. Rezolve Labs Capabilities Used
+
+Our project, Anticipatory Commerce, uses the following Rezolve Labs capabilities:
+
+1. **Managed Knowledge Retrieval:** Helps manage the product catalogue for product discovery.
+
+2. **Semantic Product Search:** Helps identify relevant products based on the meaning of customer shopping requests.
+
+3. **Product Discovery API:** Helps retrieve matching products from the product catalogue.
+
+These capabilities support our shopping assistant in understanding customer requirements and finding suitable products.
