@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anticipatory Commerce — Shop</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="mode-login">
+  <!-- ============ LOGIN VIEW ============ -->
+  <main id="login-view" class="login-shell" aria-labelledby="login-heading">
+    <div class="container">
+      <div class="login-header">
+        <h1 id="login-heading">Anticipatory Commerce</h1>
+        <p class="subtitle">Choose how you would like to shop</p>
+        <div class="auth-actions" style="justify-content:center; margin-top:10px;">
+          <button id="btn-announce-login" class="ghost-btn" type="button" aria-label="Hear login instructions">
+            Hear Login Instructions
+          </button>
+          <button id="btn-open-demo-from-login" class="primary-btn" type="button">
+            Open Judge Demo Panel
+          </button>
+        </div>
+      </div>
+
+      <div class="login-grid">
+        <!-- Entry 1: Accessibility Mode (Huge, high-contrast, voice-announced, keyboard-first) -->
+        <section class="login-card login-card-access" aria-labelledby="access-entry-title">
+          <h2 id="access-entry-title">Accessibility Mode</h2>
+          <p class="access-desc">
+            Designed for Blind, Disabled, and Senior Citizen shoppers. High contrast, large text,
+            full keyboard navigation, and end-to-end voice ordering.
+          </p>
+          <button
+            id="btn-access-quick"
+            class="access-hero-btn"
+            type="button"
+            aria-label="Enter Accessibility Mode for Blind, Disabled, or Senior Citizen shoppers. Voice-first interface."
+          >
+            ENTER ACCESSIBILITY MODE (Blind / Disabled / Senior Citizen)
+          </button>
+
+          <details class="auth-details">
+            <summary>Or sign in / register a personal Accessibility account</summary>
+            <form id="form-access-auth" class="auth-form">
+              <label for="acc-user">Username</label>
+              <input id="acc-user" type="text" required minlength="2" placeholder="e.g. access_user" />
+              <label for="acc-pass">Password</label>
+              <input id="acc-pass" type="password" required minlength="3" placeholder="Password" />
+              <div class="auth-actions">
+                <button type="submit" data-mode="login" class="access-sub-btn">Login (Accessibility)</button>
+                <button type="button" id="btn-acc-register" class="access-sub-btn secondary">Register</button>
+              </div>
+              <p id="acc-auth-err" class="auth-error" role="alert"></p>
+            </form>
+          </details>
+        </section>
+
+        <!-- Entry 2: Normal User -->
+        <section class="login-card login-card-normal" aria-labelledby="normal-entry-title">
+          <h2 id="normal-entry-title">Normal User</h2>
+          <p class="normal-desc">
+            Standard visual shopping interface with smart search, autocomplete, size selectors,
+            cart, and optional voice mic search.
+          </p>
+          <form id="form-normal-auth" class="auth-form">
+            <label for="norm-user">Username</label>
+            <input id="norm-user" type="text" required minlength="2" placeholder="normal_demo" />
+            <label for="norm-pass">Password</label>
+            <input id="norm-pass" type="password" required minlength="3" placeholder="demo123" />
+            <div class="auth-actions">
+              <button type="submit" class="primary-btn">Login (Normal)</button>
+              <button type="button" id="btn-norm-register" class="ghost-btn">Register</button>
+            </div>
+            <p id="norm-auth-err" class="auth-error" role="alert"></p>
+          </form>
+          <button id="btn-normal-quick" class="demo-btn" type="button">
+            Quick Sign In as Normal Demo (normal_demo)
+          </button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ APP SHELL (NORMAL OR ACCESSIBILITY) ============ -->
+  <div id="app-shell" class="hidden">
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-lockup">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <h1 id="app-title">Anticipatory Commerce</h1>
+            <p id="user-badge" class="subtitle"></p>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Primary navigation">
+          <button id="nav-search" class="nav-btn active" type="button" data-view="search">Search</button>
+          <button id="nav-cart" class="nav-btn" type="button" data-view="cart">
+            Cart (<span id="cart-count">0</span>)
+          </button>
+          <button id="nav-orders" class="nav-btn" type="button" data-view="orders">Orders</button>
+          <button id="nav-notifications" class="nav-btn" type="button" data-view="notifications">
+            Notifications (<span id="notif-badge">0</span>)
+          </button>
+          <button id="nav-admin" class="nav-btn" type="button" data-view="admin">Stock Admin</button>
+          <button id="nav-demo" class="nav-btn" type="button" data-view="demo">Judge Demo</button>
+          <button id="btn-logout" class="nav-btn danger" type="button">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Accessibility Voice Control Bar (shown in Accessibility Mode) -->
+    <section id="a11y-voice-bar" class="a11y-voice-bar hidden" aria-label="Voice controls">
+      <div class="container">
+        <div class="voice-controls-row">
+          <button id="btn-a11y-mic" class="voice-hero-btn" type="button" aria-label="Start Voice Command">
+            Start Voice Command
+          </button>
+          <label for="voice-lang" class="sr-only">Voice language</label>
+          <select id="voice-lang" class="lang-select" aria-label="Voice language">
+            <option value="en-IN">English (India) en-IN</option>
+            <option value="hi-IN">Hindi (India) hi-IN</option>
+          </select>
+          <button id="btn-repeat" class="ctrl-btn" type="button" aria-label="Repeat last spoken message">
+            Repeat
+          </button>
+          <button id="btn-stop-speak" class="ctrl-btn stop" type="button" aria-label="Stop speaking">
+            Stop Speaking
+          </button>
+          <button id="btn-a11y-photo" class="ctrl-btn" type="button" aria-label="Search by photo">
+            Search by Photo
+          </button>
+        </div>
+
+        <form id="voice-sim-form" class="voice-sim-form">
+          <label for="voice-sim-input" class="sr-only">Voice transcript input</label>
+          <input
+            id="voice-sim-input"
+            type="text"
+            placeholder="Voice transcript (speak with mic or type command: 'black Pacevo running shoes size 9', 'select the first one', 'add to cart', 'place order', 'yes')..."
+          />
+          <button class="ctrl-btn" type="submit">Send Voice Command</button>
+        </form>
+
+        <div id="heard-live" class="spoken-live" aria-live="polite">
+          Heard: —
+        </div>
+        <div id="spoken-live" class="spoken-live" role="status" aria-live="polite">
+          Voice assistant ready.
+        </div>
+      </div>
+    </section>
+
+    <main id="app-main" class="container" tabindex="-1">
+      <!-- SEARCH VIEW -->
+      <section id="view-search" aria-labelledby="search-heading">
+        <h2 id="search-heading" class="view-heading">Search Products</h2>
+        <section class="search-panel">
+          <form id="search-form" class="search-form" autocomplete="off">
+            <div class="input-wrap">
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Try: black Pacevo running shoes size 9 under 4000, or mujhe laal kurta M..."
+                aria-label="Search products"
+                aria-autocomplete="list"
+                aria-controls="suggest-list"
+                aria-expanded="false"
+              />
+              <ul id="suggest-list" class="suggest-dropdown hidden" role="listbox"></ul>
+            </div>
+            <input id="photo-input" type="file" accept="image/*" capture="environment" class="sr-only" aria-label="Upload or capture product photo" />
+            <button id="btn-photo-search" class="mic-btn" type="button" aria-label="Search by photo">
+              Search by Photo
+            </button>
+            <button id="btn-normal-mic" class="mic-btn" type="button" aria-label="Voice search">
+              Mic
+            </button>
+            <button id="search-btn" class="primary-btn" type="submit">Search</button>
+          </form>
+
+          <div class="quick-chips">
+            <span class="chip-label">Try:</span>
+            <button type="button" class="chip" data-q="black Pacevo running shoes size 9 under 4000">black Pacevo running shoes size 9 under 4000</button>
+            <button type="button" class="chip" data-q="snekers blak Pacvo">snekers blak Pacvo</button>
+            <button type="button" class="chip" data-q="mujhe gulabi Mehrin dress XS saadhe teen hazaar tak chahiye">Hindi-English dress</button>
+            <button type="button" class="chip" data-q="show me maroon size M, oops, XS Tanaro kurta max 1500">correction query</button>
+          </div>
+        </section>
+
+        <section id="spelling-banner" class="banner hidden" role="status"></section>
+        <section id="filters-bar" class="filters-bar hidden" aria-label="Detected filters"></section>
+        <section id="status-line" class="status-line" role="status" aria-live="polite"></section>
+        <section id="results-grid" class="products-grid" aria-label="Search results"></section>
+
+        <section id="similar-section" class="similar-section hidden" aria-labelledby="similar-heading">
+          <div class="similar-header">
+            <h2 id="similar-heading">Similar Alternatives</h2>
+            <span id="similar-note" class="similar-note"></span>
+          </div>
+          <div id="similar-grid" class="products-grid"></div>
+        </section>
+      </section>
+
+      <!-- CART VIEW -->
+      <section id="view-cart" class="hidden" aria-labelledby="cart-heading">
+        <h2 id="cart-heading" class="view-heading">Your Shopping Cart</h2>
+        <div id="cart-list" class="stack-list"></div>
+        <div id="cart-summary" class="summary-card hidden">
+          <p id="cart-total-text" class="total-line"></p>
+          <div id="checkout-confirm-box" class="confirm-box hidden" role="alert">
+            <p id="checkout-confirm-msg"></p>
+            <div class="auth-actions">
+              <button id="btn-confirm-yes" class="primary-btn" type="button">Yes, Confirm Order</button>
+              <button id="btn-confirm-no" class="ghost-btn" type="button">No, Cancel</button>
+            </div>
+          </div>
+          <button id="btn-place-order" class="primary-btn" type="button">Place Order</button>
+        </div>
+      </section>
+
+      <!-- ORDERS VIEW -->
+      <section id="view-orders" class="hidden" aria-labelledby="orders-heading">
+        <h2 id="orders-heading" class="view-heading">Order History</h2>
+        <div id="orders-list" class="stack-list"></div>
+      </section>
+
+      <!-- NOTIFICATIONS VIEW -->
+      <section id="view-notifications" class="hidden" aria-labelledby="notif-heading">
+        <div class="row-between">
+          <h2 id="notif-heading" class="view-heading">Notifications</h2>
+          <button id="btn-mark-read" class="ghost-btn" type="button">Mark All Read</button>
+        </div>
+        <div id="notifications-list" class="stack-list"></div>
+      </section>
+
+      <!-- ADMIN / DEMO STOCK PANEL -->
+      <section id="view-admin" class="hidden" aria-labelledby="admin-heading">
+        <div class="row-between">
+          <h2 id="admin-heading" class="view-heading">Stock Admin / Demo Panel</h2>
+          <label class="chip">
+            <input id="admin-only-oos" type="checkbox" /> Show Out of Stock Only
+          </label>
+        </div>
+        <div id="admin-stock-list" class="stack-list"></div>
+      </section>
+
+      <!-- JUDGE DEMO PANEL (LIVE WORD-BY-WORD STREAMING AGENT) -->
+      <section id="view-demo" class="hidden" aria-labelledby="demo-heading">
+        <div class="row-between">
+          <div>
+            <h2 id="demo-heading" class="view-heading" style="margin-bottom:2px;">Judge Demo Panel — Live Anticipatory Agent</h2>
+            <p class="subtitle">Type word by word (Space sends word), stream a sample, or speak live via mic to observe predicted filters, confidence, search count, and exact commit word.</p>
+          </div>
+          <button id="btn-demo-back-login" class="ghost-btn hidden" type="button">Back to Login</button>
+        </div>
+
+        <section class="search-panel" style="margin-top:12px;">
+          <div class="demo-controls">
+            <input
+              id="demo-word-input"
+              type="text"
+              placeholder="Type a word + Space, or paste a full request..."
+              aria-label="Judge demo word or request input"
+            />
+            <button id="btn-demo-mic" class="mic-btn" type="button" aria-label="Voice demo microphone">Voice Demo Mic</button>
+            <button id="btn-demo-stream" class="primary-btn" type="button">Stream Word-by-Word</button>
+            <button id="btn-demo-finish" class="ghost-btn" type="button">Finish</button>
+            <button id="btn-demo-reset" class="ghost-btn" type="button">Reset</button>
+          </div>
+          <div class="quick-chips">
+            <span class="chip-label">Judge Presets:</span>
+            <button type="button" class="chip demo-preset" data-q="I'm looking for black Pacevo running shoes size 9 under four thousand for the gym">Plain (early commit)</button>
+            <button type="button" class="chip demo-preset" data-q="show me maroon size M, oops, XS Tanaro kurta max 1500">Correction</button>
+            <button type="button" class="chip demo-preset" data-q="can you find me shirt budget 2,000, extra large, oh, and in blue">Late constraint</button>
+            <button type="button" class="chip demo-preset" data-q="mujhe gulabi Mehrin dress XS saadhe teen hazaar tak chahiye">Hindi-English</button>
+          </div>
+        </section>
+
+        <div class="demo-metrics">
+          <div class="metric-box">
+            <span class="metric-label">Overall Confidence</span>
+            <strong id="demo-conf-val">0%</strong>
+            <div class="conf-bar"><div id="demo-conf-fill" class="conf-fill" style="width:0%"></div></div>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Counted Searches</span>
+            <strong id="demo-searches-val">0</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Commit Status</span>
+            <strong id="demo-commit-val">Waiting...</strong>
+          </div>
+        </div>
+
+        <section class="demo-panel-card">
+          <h3 style="margin:0 0 8px;font-size:0.95rem;">Word-by-Word Stream</h3>
+          <div id="demo-timeline" class="word-timeline">
+            <span class="subtitle">No words observed yet.</span>
+          </div>
+        </section>
+
+        <section class="demo-panel-card">
+          <h3 style="margin:0 0 8px;font-size:0.95rem;">Predicted Filters &amp; Per-Filter Confidence</h3>
+          <div id="demo-filters-grid" class="demo-filters-grid"></div>
+        </section>
+
+        <section id="demo-product-box" class="demo-panel-card hidden">
+          <h3 style="margin:0 0 10px;font-size:0.95rem;">Committed / Final Product</h3>
+          <div id="demo-product-card" class="products-grid" style="margin-bottom:0;"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close product details">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

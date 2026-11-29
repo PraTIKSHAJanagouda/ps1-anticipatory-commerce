@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Strydo Zip-Through Hoodie, Navy hoodies">
+  <defs>
+    <linearGradient id="bg-e83c83" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f2ff"/>
+      <stop offset="100%" stop-color="#e5eaf3"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" rx="14" fill="url(#bg-e83c83)"/>
+  <circle cx="278" cy="36" r="14" fill="#1e3358" stroke="#101e38" stroke-width="2"/>
+  <text x="18" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#475569">STRYDO</text>
+  <text x="18" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b">Navy · hoodies</text>
+  
+        <path d="M124 62 C128 38, 192 38, 196 62 L214 68 L252 102 L236 184 L212 184 L210 116 L210 198 L110 198 L110 116 L108 184 L84 184 L68 102 L106 68 Z" fill="#1e3358" stroke="#101e38" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M130 62 Q160 88 190 62 Q160 44 130 62 Z" fill="#101e38"/>
+        <line x1="150" y1="74" x2="148" y2="104" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="170" y1="74" x2="172" y2="104" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M126 154 L194 154 L200 184 L120 184 Z" fill="#4d6fa6" stroke="#101e38" stroke-width="2"/>
+        
+  <text x="160" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Strydo Zip-Through Hoodie</text>
+</svg>

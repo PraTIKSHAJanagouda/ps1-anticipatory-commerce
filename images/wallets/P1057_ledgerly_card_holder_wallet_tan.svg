@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Ledgerly Card Holder Wallet, Tan wallets">
+  <defs>
+    <linearGradient id="bg-fb3fb0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f5fc"/>
+      <stop offset="100%" stop-color="#e5eaf3"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" rx="14" fill="url(#bg-fb3fb0)"/>
+  <circle cx="278" cy="36" r="14" fill="#b8834a" stroke="#855b2c" stroke-width="2"/>
+  <text x="18" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#475569">LEDGERLY</text>
+  <text x="18" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b">Tan · wallets</text>
+  
+    <ellipse cx="160" cy="182" rx="92" ry="10" fill="#0f172a" opacity="0.1"/>
+    <rect x="74" y="76" width="172" height="102" rx="14" fill="#b8834a" stroke="#855b2c" stroke-width="3"/>
+    <rect x="82" y="84" width="156" height="86" rx="10" fill="none" stroke="#d9ac79" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M160 76 L160 178" stroke="#855b2c" stroke-width="2.5"/>
+    <rect x="186" y="114" width="62" height="26" rx="6" fill="#855b2c"/>
+    <circle cx="198" cy="127" r="4" fill="#d9ac79"/>
+    
+  <text x="160" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Ledgerly Card Holder Wallet</text>
+</svg>

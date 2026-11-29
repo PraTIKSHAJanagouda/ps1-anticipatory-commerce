@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Urbanyx Puffer Jacket, Navy jackets">
+  <defs>
+    <linearGradient id="bg-be2d54" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf1f4"/>
+      <stop offset="100%" stop-color="#e5eaf3"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" rx="14" fill="url(#bg-be2d54)"/>
+  <circle cx="278" cy="36" r="14" fill="#1e3358" stroke="#101e38" stroke-width="2"/>
+  <text x="18" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#475569">URBANYX</text>
+  <text x="18" y="43" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b">Navy · jackets</text>
+  
+        <path d="M114 60 L138 50 L182 50 L206 60 L250 94 L236 184 L212 184 L208 112 L208 198 L112 198 L112 112 L108 184 L84 184 L70 94 Z" fill="#1e3358" stroke="#101e38" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="136" y="48" width="48" height="18" rx="4" fill="#101e38"/>
+        <line x1="160" y1="66" x2="160" y2="198" stroke="#f8fafc" stroke-width="3"/>
+        <line x1="126" y1="140" x2="142" y2="164" stroke="#101e38" stroke-width="3" stroke-linecap="round"/>
+        <line x1="194" y1="140" x2="178" y2="164" stroke="#101e38" stroke-width="3" stroke-linecap="round"/>
+        <line x1="112" y1="118" x2="208" y2="118" stroke="#101e38" stroke-width="1.8" opacity="0.6"/><line x1="112" y1="146" x2="208" y2="146" stroke="#101e38" stroke-width="1.8" opacity="0.6"/><line x1="112" y1="174" x2="208" y2="174" stroke="#101e38" stroke-width="1.8" opacity="0.6"/>
+        
+  <text x="160" y="224" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">Urbanyx Puffer Jacket</text>
+</svg>
